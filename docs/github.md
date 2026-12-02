@@ -39,8 +39,10 @@ publication authority. An empty GitHub review list is not independent review.
 
 GitGuardian checks secrets. It does not execute the Python suite, inspect every
 PDF page, adjudicate readings or certify accessibility. No repository Actions
-workflow currently runs those research gates. Use the explicit source-only
-and retained-fixture profiles in the README; missing private data is not a pass.
+workflow currently runs those research gates. A clean public clone supports the
+[bounded source-only verification profile](public-reproduction.md#public-clone-an-explicit-source-only-profile).
+The [full verification procedure](operating-guide.md#verification) requires the
+exact authorized retained research fixtures.
 Enabling Actions in settings does not itself run a workflow.
 
 Keep unresolved research in project status; use public issues for concrete
