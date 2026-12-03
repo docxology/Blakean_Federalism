@@ -17,9 +17,11 @@ access and reading ceilings; this map adds no new reading credit.
 | [Procedural comparison](procedural-comparison.md) | Retained comparison study and its original qualification; its earlier browser hold is superseded only by the recorded pressure-04 output check |
 | [Review pressure, 29 October](review-pressure-20261029.md) | Retained pressure-study inputs and figures |
 
-The review and timing study inputs can participate in native preparation. Keep their exact
-producer bindings. The [documentation map](../README.md) explains the later
-74-page native qualification without rewriting those historical inputs.
+The review and timing study inputs can participate in native preparation. Keep
+their exact producer bindings. The [documentation map](../README.md) records
+the 74-page native qualification. The [public reproduction guide](../public-reproduction.md)
+locates the subsequent 76-page published edition and the instructions for
+rendering it from deposited inputs.
 
 ## Dated scholarship and editorial records
 
