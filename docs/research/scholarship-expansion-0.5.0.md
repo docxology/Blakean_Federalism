@@ -171,4 +171,4 @@ Acquisition failures are retained: Toronto returned HTTP 200 HTML containing Jav
 
 The final drift check detected a concurrent change to `states-change.md`; these paragraphs remain bound to initial SHA-256 `5f0f664e598f32f52691742a568e73b082233327c31d30f0b7f657333164428e`. The changed project file was not overwritten or integrated. See input drift (retained local evidence).
 
-All local source caches, OCR, raster derivatives, receipts and scripts are inside this evidence leaf on the mounted GitVault volume. Raw responses retain their original bytes. Scripts used Ruby and system tools, not a project Python environment. The receipt checks establish byte identity and input drift, not scholarly truth, visual acceptance, legal validity or publication readiness.
+All local source caches, OCR, raster derivatives, receipts and scripts are inside this evidence leaf on the approved project storage. Raw responses retain their original bytes. Scripts used Ruby and system tools, not a project Python environment. The receipt checks establish byte identity and input drift, not scholarly truth, visual acceptance, legal validity or publication readiness.
