@@ -95,7 +95,7 @@ and front matter. The exact SDK is selected in `pyproject.toml` and `uv.lock`;
 the independent template pin is
 `efce6d6f5b3c4e8e2bbf92d8250855a0a9389ae8`.
 Use the normal Python 3.15.1 host and the separately qualified Python 3.14
-template environment. Verify both runtime prefixes on mounted GitVault and
+template environment. Verify both runtime prefixes in the selected workspace and
 bind TMPDIR, TMPPREFIX, caches and TeX output externally. Keep the complete
 authorized retained fixtures; a public source-only clone cannot run the full
 analytical/native workflow.

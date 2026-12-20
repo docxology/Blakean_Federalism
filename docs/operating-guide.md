@@ -69,7 +69,7 @@ both captured witnesses and does not claim whole-copy collation.
 ## Run locally
 
 Keep source, both Python prefixes, environments, caches and temporary files on
-mounted GitVault. Use the external Python runtime declared by
+approved project storage. Use the external Python runtime declared by
 [`.python-version`](../.python-version) and supported repository admission. A clone
 includes project code and authored research; it
 does not restore the ignored corpus or scholarly PDFs.
@@ -81,7 +81,7 @@ uv run --locked --no-sync blakean --help
 uv run --locked --no-sync pytest -c pyproject.toml tests/test_publication_source_closure.py -q
 ~~~
 
-Both printed prefixes must resolve on GitVault. Bind external `TMPDIR`,
+Both printed prefixes must resolve in the selected workspace. Bind external `TMPDIR`,
 outer `TMPPREFIX`, `UV_CACHE_DIR` and `UV_LINK_MODE=copy` before gates.
 The project has separate application and infrastructure coverage floors; read
 both denominators rather than treating a combined percentage as both gates.

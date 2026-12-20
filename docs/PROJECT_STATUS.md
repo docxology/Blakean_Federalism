@@ -21,7 +21,7 @@ The sibling application is independent. The actual template is pinned at
 | Cover DOI | [10.5281/zenodo.23900617](https://doi.org/10.5281/zenodo.23900617); exact published record and files are bound in [publication.json](../publication.json). |
 | Layout | Letter paper, 11 mm margins, 4 mm footer spacing, 10-point body text. All page text stays inside trim. |
 | Output review | Exact PDF/HTML hashes, owner page/browser inspection and the separate independent verdict are recorded in the [current qualification](../research/review-candidate-1.0.0.json). Earlier review/failure records remain unchanged. |
-| Git / Downloads | Public main, versioned release, supported GitVault relocation and Downloads delivery have separate verified receipts. See [publication facts](../publication.json). |
+| Git / Downloads | Public main, versioned release, supported workspace relocation and Downloads delivery have separate verified receipts. See [publication facts](../publication.json). |
 
 Fifteen safeguards, fourteen original procedures, twenty-eight claimant records, pressure cases and both timing slices retain their inputs. The fresh report keeps all counts and domain records; four one-unit floating HHI deltas are separately disclosed.
 
