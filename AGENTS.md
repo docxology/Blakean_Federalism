@@ -41,9 +41,8 @@ separate from the fixed-duty order on the original fourteen procedures.
 
 ## Implementation and evidence
 
-- Use GitVault's supported repository lease for source changes, project gates,
-  commits and pushes. Verify the SSD mount, both Python prefixes and external
-  temporary/cache bindings. Follow the vault's operating contract; keep one
+- Use an isolated Git worktree for source changes and gates. Verify writer
+  ownership, both Python prefixes and external temporary/cache bindings. Keep one
   canonical copy and preserve other owners' working files and held locks.
 - Run the environment and verification commands in the [operating guide](docs/operating-guide.md).
   Use real files and real CLI/refusal controls. Read separate application and
