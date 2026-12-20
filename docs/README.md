@@ -25,6 +25,7 @@ identify this later closure without rewriting the old record.
 | [Review planning](research/review-planning.md) | Retained batch verification and new unused planning destinations |
 | [Full public reader build](manuscript/README.md#reader-build-from-the-public-deposit) | Renders the full article and attributed figures from the checked release deposit |
 | [Pinned Template source-only check](public-reproduction.md#pinned-template-source-only-check) | Checks the local edition identity and renders the public overview |
+| [Documentation examples](examples/README.md) and [assets](assets/README.md) | Locates the verification fixture, diagram source and maintenance guides |
 | [Style guide](style-guide.md) | Syntax, formalism, graphics and claim limits |
 | [Scope and integration](scope-integration.md) | Application scope and sibling/core relations |
 | [Research program](research-program.md) | Scholarly questions and declared limits |
