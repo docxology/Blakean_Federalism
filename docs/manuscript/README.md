@@ -38,6 +38,14 @@ after changing source.
 
 ## Reader build from the public deposit
 
+Run Template after the preparation command below has assembled the article's
+ordered inputs in `output/manuscript`. An unstaged scan of `docs/manuscript`
+also collects the retained [review insertion](institutional-review-insertion.md)
+and [supplement](institutional-review-supplement.md), which are editorial
+companions. The supplement repeats definitions, equations and figures already
+integrated into [States Change](states-change.md), causing duplicate labels in
+that scan. Preparation selects the deposited article and its figure files.
+
 Use the author-approved rendering-input ZIP from
 [GitHub v1.0.0](https://github.com/docxology/Blakean_Federalism/releases/tag/v1.0.0)
 or [Zenodo 23900617](https://zenodo.org/records/23900617). It includes the
