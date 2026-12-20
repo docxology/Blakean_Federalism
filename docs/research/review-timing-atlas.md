@@ -124,7 +124,7 @@ of conditions that a duration alone erases.
 ## Regenerate a new private analytical epoch
 
 Use the qualified locked application with its exact reviewed Blake dependency
-and the supported GitVault workflow:
+and the supported workspace workflow:
 
 ~~~sh
 uv run --locked --no-sync python -m blakean_federalism.review_timing_cli \
