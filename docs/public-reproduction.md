@@ -42,12 +42,18 @@ silently skip errors, substitute new downloads, or change a corpus pin.
 
 ## Rendering and remaining research
 
+The [publication record](../publication.json) identifies Template
+`efce6d6f5b3c4e8e2bbf92d8250855a0a9389ae8` as the original producer of
+the approved edition. Use the deposited 76-page PDF for the exact released
+bytes and pagination.
+
 The rendering-input ZIP preserves original native inputs, selected
 attributed figures and approved HTML with their original metadata. The
 [reader build](manuscript/README.md#reader-build-from-the-public-deposit)
-uses those files to render the complete paper in PDF and HTML. New native
-analytical production still needs the installed SDK, original Template
-pin and authorized corpus inputs.
+uses those inputs to render the complete article in PDF and HTML with
+Template `87704feae0a4490ef7dad9c931d268e8c30273c2`, the documentation pin.
+New native analytical production still needs the installed SDK, original
+Template pin and authorized corpus inputs.
 [Distribution terms](../LICENSE-PAPER.md) preserve reserved authored
 research rights and third-party notices. Publication adds no adjudications,
 whole-oeuvre/image census, peer review or accessibility certification.
@@ -60,10 +66,11 @@ rendering inputs retain their original producer and qualification.
 
 ## Pinned Template source-only check
 
-This check reads only the tracked publication record, PDF, and overview SVG. It
-confirms the PDF checksum, byte length, and physical page count, then stages a
-raster copy of the overview for a short explanatory fixture. It requires Python
-3.11 or later, Poppler's `pdfinfo`, and Inkscape. Run from the repository root.
+This check verifies the released PDF's checksum, byte length and physical
+page count against the tracked publication record. It stages a raster copy
+of the tracked overview SVG and renders a short verification note with the
+documentation pin. It requires Python 3.11 or later, Poppler's `pdfinfo`,
+and Inkscape. Run from the repository root.
 
 ~~~sh
 stage_root="$(mktemp -d)"
