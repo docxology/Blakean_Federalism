@@ -16,6 +16,7 @@ identify this later closure without rewriting the old record.
 | Document | Use |
 |---|---|
 | [Maintenance and evidence boundaries](maintenance.md) | Current source, immutable release inputs and branch/worktree custody |
+| [Corpus custody and privacy](../PRIVACY.md) and [Paper distribution and rights](../LICENSE-PAPER.md) | Private corpus boundaries and the terms of the approved public edition |
 | [Operating guide](operating-guide.md) | Installation, native commands, coverage, timing, and contextual review |
 | [Application interfaces](api/README.md) | Installed CLI, Python module ownership and native versus retained outputs |
 | [Design contract](design.md) and [backlog](backlog.md) | Current conventions and open owner-local work |
