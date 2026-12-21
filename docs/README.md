@@ -17,6 +17,7 @@ identify this later closure without rewriting the old record.
 |---|---|
 | [Maintenance and evidence boundaries](maintenance.md) | Current source, immutable release inputs and branch/worktree custody |
 | [Operating guide](operating-guide.md) | Installation, native commands, coverage, timing, and contextual review |
+| [Application interfaces](api/README.md) | Installed CLI, Python module ownership and native versus retained outputs |
 | [Design contract](design.md) and [backlog](backlog.md) | Current conventions and open owner-local work |
 | [Shared methods](shared-methods.md) | Current SDK boundary and separately dated migration checks |
 | [Corpus search](corpus-search.md) | Explicit local projection, source roles and query/output custody |
