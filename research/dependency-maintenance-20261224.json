@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "status": "INSTALLED_MAINTENANCE_QUALIFIED",
+  "scope": "Qualify the maintained pypdf 7.2.0 lock, bind the exact Blake SDK source in wheel metadata and refuse symlinked reader-staging destinations; no new native output or publication change.",
+  "base_commit": "d0a63d4973e7aaf8fb19d48bd9e95634c8877a88",
+  "record_identity": "New epoch; the 3 November 2026 maintenance, publication and qualification records remain unchanged.",
+  "dependency": {
+    "changed_packages": ["pypdf"],
+    "old_version": "6.21.4",
+    "new_version": "7.2.0",
+    "upstream_release": "https://github.com/py-pdf/pypdf/releases/tag/7.2.0",
+    "reason": "Dependabot security update merged in PR #38; the maintained root lock selects the patched 7.2.0 series.",
+    "lock_consistent": true,
+    "installed_version": "7.2.0",
+    "installed_gate": "tests/test_publication_source_closure.py::test_installed_pypdf_matches_the_maintained_lock",
+    "lock_sha256": "d2b22c9eb784cb33f8a3f011baf0385b2697b649e1f5f9d427f7c54e35cb10b3"
+  },
+  "execution": {
+    "python": "3.15.2",
+    "pypdf": "7.2.0",
+    "blake": "0.7.0",
+    "command": "uv run --locked --no-sync pytest -c pyproject.toml tests -q -W error::ResourceWarning -W error::pytest.PytestUnraisableExceptionWarning --cov=blakean_federalism --cov=tools --cov-branch --cov-report=term-missing",
+    "warnings": "ResourceWarning and pytest unraisable warnings treated as errors",
+    "returncode": 0
+  },
+  "full_suite": {
+    "passed": 829,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 183.35
+  },
+  "layout_adaptation": {
+    "test": "tests/test_publication.py::test_evidence_abstract_distinguishes_absent_state_query_from_measured_zero",
+    "observation": "pypdf 7.2.0 extracts the abstract table row on one line with spaces whereas 6.21.4 emitted one cell per line; the assertion now compares whitespace-normalised text without changing the rendered PDF.",
+    "native_output": "unchanged"
+  },
+  "coverage": {
+    "application": {
+      "percent": 97,
+      "floor": 90,
+      "include": "normally installed blakean_federalism package"
+    },
+    "tools": {
+      "percent": 77,
+      "floor": 60,
+      "include": "checkout tools directory"
+    }
+  },
+  "quality_gates": {
+    "basedpyright": "0 errors, 0 warnings, 0 notes",
+    "ruff_check": "All checks passed",
+    "ruff_format_check": "151 files already formatted",
+    "uv_lock_check": "Resolved 34 packages; lockfile up to date"
+  },
+  "wheel_metadata": {
+    "built_wheel": "blakean_federalism-1.0.0-py3-none-any.whl",
+    "sha256": "c39f28270d2563bdc5ea41a2ffbebe1d3673ee2b9edab1af7c08c1bffd58d85c",
+    "sdk_requirement": "blake @ git+https://github.com/docxology/blake.git@263d7c83abe6f1309a64af3285a683c1b7672269",
+    "hatch_direct_references": true,
+    "published_1_0_0_wheel": "retains its original blake>=0.7.0 metadata and checkout-install guidance"
+  },
+  "reader_staging": {
+    "file": "tools/stage_published_reader.py",
+    "change": "Reject a symlinked output path, including dangling links, before opening the archive or staging work.",
+    "tests": [
+      "tests/test_stage_published_reader.py::test_refuses_symlinked_output[False]",
+      "tests/test_stage_published_reader.py::test_refuses_symlinked_output[True]"
+    ]
+  },
+  "boundaries": "Installed-environment qualification only; no new native render, publication, independent review or historical producer epoch is claimed. The three archived research/history locks keep their own producer records."
+}

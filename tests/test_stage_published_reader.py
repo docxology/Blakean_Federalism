@@ -152,6 +152,18 @@ def test_refuses_occupied_output(tmp_path: Path) -> None:
         stage(tmp_path, archive, digest)
 
 
+@pytest.mark.parametrize("target_exists", [False, True])
+def test_refuses_symlinked_output(tmp_path: Path, *, target_exists: bool) -> None:
+    archive, digest = build_release(tmp_path)
+    target = tmp_path / "target"
+    if target_exists:
+        target.mkdir()
+    (tmp_path / "output").symlink_to(target)
+    with pytest.raises(FileExistsError):
+        stage(tmp_path, archive, digest)
+    assert not any(path.name.startswith("tmp") for path in tmp_path.iterdir())
+
+
 def test_refuses_unresolved_placeholder(tmp_path: Path) -> None:
     archive, digest = build_release(tmp_path, states_change="Unmatched {{MISSING}}.\n")
     with pytest.raises(ValueError, match="Ambiguous or missing published value"):
