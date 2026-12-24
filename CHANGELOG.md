@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased maintenance — 24 December 2026
+
+Qualify the maintained pypdf 7.2.0 lock selection with a fresh installed full
+suite, coverage floors and quality gates, and bind the installed-version check
+in `tests/test_publication_source_closure.py`. Declare the exact Blake Git source
+in wheel metadata so built wheels resolve the qualified SDK rather than an
+unclaimed index name; the published 1.0.0 wheel retains its original metadata
+and checkout-install instructions. Refuse symlinked reader-staging destinations,
+including dangling links, before archive work. See
+[maintenance](docs/maintenance.md) and the
+[dependency qualification](research/dependency-maintenance-20261224.json).
+
 ## Unreleased maintenance — 3 November 2026
 
 Current guides distinguish public publication, exact installed source and

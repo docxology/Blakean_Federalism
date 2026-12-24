@@ -548,9 +548,11 @@ def test_evidence_abstract_distinguishes_absent_state_query_from_measured_zero(p
     generate_figures(
         report.model_copy(update={"corpus_statistics": zero_stats}), root / "zero-state", rasterizer
     )
-    content = PdfReader(root / "zero-state/abstract-4.pdf").pages[0].extract_text()
+    content = " ".join(
+        PdfReader(root / "zero-state/abstract-4.pdf").pages[0].extract_text().split()
+    )
     for query in FOCUS:
-        assert f"{query}\n0\n0/1 / 0/1\n0.00 / 0.00" in content
+        assert f"{query} 0 0/1 / 0/1 0.00 / 0.00" in content
     assert "N/A / query absent" not in content
 
 

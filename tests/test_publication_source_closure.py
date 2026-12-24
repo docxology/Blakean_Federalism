@@ -1,6 +1,11 @@
 # Copyright (c) 2026 Daniel Ari Friedman
 """Conditional paper inputs, dependency pins and late local producers stay in custody."""
 
+import importlib.metadata
+import json
+import tomllib
+from pathlib import Path
+
 import pytest
 
 from blakean_federalism import __version__
@@ -51,3 +56,19 @@ def test_current_producer_requires_exact_actual_sdk_and_archival_absence_is_reta
     producers.pop(next(iter(producers)))
     with pytest.raises(ResearchError, match="publication_producer_changed"):
         verify_delegated_producers(__version__, producers)
+
+
+def test_wheel_metadata_pins_the_exact_shared_sdk_source() -> None:
+    root = Path(__file__).resolve().parents[1]
+    project = tomllib.loads((root / "pyproject.toml").read_text())
+    sdk = json.loads((root / "publication.json").read_text())["sdk"]
+    dependency = f"blake @ git+https://github.com/docxology/blake.git@{sdk['git_commit']}"
+    assert dependency in project["project"]["dependencies"]
+    assert project["tool"]["hatch"]["metadata"]["allow-direct-references"] is True
+
+
+def test_installed_pypdf_matches_the_maintained_lock() -> None:
+    root = Path(__file__).resolve().parents[1]
+    lock = tomllib.loads((root / "uv.lock").read_text())
+    locked = next(package["version"] for package in lock["package"] if package["name"] == "pypdf")
+    assert importlib.metadata.version("pypdf") == locked

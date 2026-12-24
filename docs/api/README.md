@@ -7,6 +7,13 @@ The wheel installs `blakean`, which calls
 `blakean_federalism.__init__` exposes the version. Python interfaces live in the
 owning modules below, with their signatures and validation in the linked source.
 
+The maintained build declares the exact shared SDK source in its wheel metadata
+(`blake @ git+https://github.com/docxology/blake.git@263d7c83abe6f1309a64af3285a683c1b7672269`),
+so a freshly built wheel resolves the qualified Blake pin rather than an
+unclaimed index name. The already-published 1.0.0 wheel predates that metadata
+correction and only declares `blake>=0.7.0`; install that release from a
+repository checkout with `uv sync --locked`, not by installing the wheel alone.
+
 ## Command map
 
 | Command | Inputs and outputs |

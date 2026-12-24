@@ -72,6 +72,9 @@ def retained_text(source: str, rendered: str) -> str:
 
 def stage(root: Path, archive: Path, digest: str) -> None:
     """Check the public ZIP and stage only the paper inputs in a fresh output tree."""
+    output = root / "output"
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
     release = cast(
         "Release", json.loads((root / "research/publication-20261103.json").read_bytes())
     )
@@ -83,9 +86,6 @@ def stage(root: Path, archive: Path, digest: str) -> None:
         msg = "Archive does not match the caller pin and public release receipt"
         raise ValueError(msg)
 
-    output = root / "output"
-    if output.exists():
-        raise FileExistsError(output)
     with ZipFile(archive) as package, TemporaryDirectory(dir=root) as temporary:
         manifest_name = "BUNDLE-MANIFEST.json"
         manifest = cast("dict[str, str]", json.loads(package.read(manifest_name)))

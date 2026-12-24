@@ -71,10 +71,13 @@ require the evidence appropriate to that changed object.
 
 ## Current PDF dependency and archived locks
 
-The maintained lock selects pypdf 6.21.4, the fixed patch identified by the
-[upstream release](https://github.com/py-pdf/pypdf/releases/tag/6.21.4).
-Only that package record changed; the SDK and other resolved packages retain
-their selections. The installed maintenance gate verifies the selected version.
+The maintained lock selects pypdf 7.2.0, identified by the
+[upstream release](https://github.com/py-pdf/pypdf/releases/tag/7.2.0).
+The SDK and other package selections are unchanged. The installed maintenance
+gate in `tests/test_publication_source_closure.py` verifies that the installed
+pypdf matches the maintained lock, and the
+[dependency qualification](../research/dependency-maintenance-20261224.json)
+records the full installed suite and quality gates for that selection.
 
 The three older `research/history/*/uv.lock` files preserve historical
 producers. Hosted Dependabot findings for those files remain visible; they are
