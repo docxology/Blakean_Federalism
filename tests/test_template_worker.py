@@ -60,6 +60,14 @@ def test_unqualified_template_is_refused_before_native_import(
     stage = tmp_path / "stage"
     template.mkdir()
     stage.mkdir()
+    if gate == "unsupported_template_source_mode" and stage.stat().st_dev not in {
+        Path(sys.prefix).stat().st_dev,
+        Path(sys.base_prefix).stat().st_dev,
+    }:
+        pytest.skip(
+            "template_runtime_storage requires the fixture on the interpreter's storage device; "
+            "bind TMPDIR to that device (see docs/operating-guide.md)"
+        )
     git = shutil.which("git")
     assert git is not None
     tracked = template / "fixture.txt"
