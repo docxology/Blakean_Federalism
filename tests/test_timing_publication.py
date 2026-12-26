@@ -3,6 +3,7 @@
 
 import csv
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -117,8 +118,9 @@ def test_registered_real_cli_help_and_occupied_output_control(timing_stage):
         [*base, "--help"], capture_output=True, text=True, check=False
     )
     assert help_result.returncode == 0, help_result.stderr
-    assert "--root" in help_result.stdout
-    assert "--figures" in help_result.stdout
+    help_text = re.sub(r"\x1b\[[0-9;]*m", "", help_result.stdout)
+    assert "--root" in help_text
+    assert "--figures" in help_text
     sentinel = stage / "keep.json"
     sentinel.write_text(json.dumps({"preserved": True}))
     refused = subprocess.run(  # noqa: S603 -- Fixed module and test-owned output.
