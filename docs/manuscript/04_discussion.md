@@ -1,0 +1,5 @@
+# Discussion and limitations
+
+The formal procedures in this repository are constructed cases with declared premises; a passing result is not an institutional legitimacy score, empirical validation, or specialist acceptance. The timing and pressure studies assess their stated conditional boundaries, and four one-unit floating-point HHI differences between Python runtimes are disclosed with rational-oracle checks rather than presented as byte-identical.
+
+The full research workflow requires authorized retained fixtures and does not run from a public source-only clone. The template placeholders in [states-change.md](states-change.md) and [preamble.md](preamble.md) are resolved by the pinned native pipeline, so the placeholder-free standard sections listed in [config.yaml](config.yaml) provide an honest offline summary rather than a full render of the article. The authored research remains proprietary while distribution of the 1.0.0 edition is author-authorized; upstream Blake software remains MIT, and third-party texts, images, and fonts retain their own terms.

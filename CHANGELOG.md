@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased maintenance — 24 December 2026
+## [Unreleased]
+
+### Unreleased maintenance — 24 December 2026
 
 Qualify the maintained pypdf 7.2.0 lock selection with a fresh installed full
 suite, coverage floors and quality gates, and bind the installed-version check
@@ -12,7 +14,7 @@ including dangling links, before archive work. See
 [maintenance](docs/maintenance.md) and the
 [dependency qualification](research/dependency-maintenance-20261224.json).
 
-## Unreleased maintenance — 3 November 2026
+### Unreleased maintenance — 3 November 2026
 
 Current guides distinguish public publication, exact installed source and
 retained producers; post-install examples preserve normal environments.
@@ -26,13 +28,13 @@ lock updates only pypdf to 6.21.4. Qualification is recorded separately in the
 [maintenance receipt](research/methods-retirement-20261103.json).
 
 
-## Public release — 3 November 2026
+## [1.0.0] - 2026-11-03 — public release
 
 Author-approved 1.0.0 GitHub/Zenodo distribution of the unchanged reviewed PDF.
 Public repository signposts, exact publication identities and reserved/third-party
 rights are explicit. Provider corpus and raw recovery evidence remain ignored.
 
-## 1.0.0 — unpublished review candidate, 2 November 2026
+## Pre-1.0.0 — unpublished review candidate, 2 November 2026
 
 - Reserve cover DOI 10.5281/zenodo.23900617 in an unsubmitted, empty Zenodo draft; keep final author approval as the public-release gate.
 - Expand source-linked graphical abstracts and use 11 mm margins with a 4 mm footer offset, retaining 10-point body type.

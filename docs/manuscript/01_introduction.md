@@ -1,0 +1,7 @@
+# Introduction
+
+`Blakean_Federalism` owns the Federalism argument, political vocabulary, institutional models, authored readings, and manuscript. It is a companion application to the public Blake repository, which owns corpus custody and reusable methods; the maintained build pins Blake 0.7.0 at Git commit `263d7c83abe6f1309a64af3285a683c1b7672269`, as declared in [pyproject.toml](../../pyproject.toml) and recorded in [publication.json](../../publication.json).
+
+The repository distinguishes poetic interpretation, institutional claims, and measured text. The paper *States Change* studies composition without capture through Blake's poetic states, persons, plural nations, and accountable shared rule, and develops a formal notation for relations, decisions, safeguards, repair interventions, person-specific review timing, and corpus measures. The notation is documented in [notation.md](notation.md) and the reading and image boundaries in [references-and-rights.md](references-and-rights.md).
+
+The author-approved 1.0.0 edition was published on 2026-11-03 on GitHub and Zenodo. Public distribution covers the approved paper, authored source, aggregate and domain outputs, and rendering inputs; it excludes the retained provider corpus, indexes, source captures, secrets, and raw private receipts. Publication is not peer review and does not establish specialist scientific, legal, or accessibility acceptance.

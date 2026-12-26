@@ -29,3 +29,11 @@ uv run --locked --no-sync pytest -c pyproject.toml tests/test_publication_source
 ## Verification
 
 See the [operating guide](docs/operating-guide.md#verification) for installed software checks and coverage, and the [source-only Template check](docs/public-reproduction.md#pinned-template-source-only-check) for the local edition. GitHub Actions runs lint, formatting, type checks, and the source-only test profile; the full research suite requires the authorized retained fixtures.
+
+## Citation
+
+If you refer to this working paper or software, cite the author-approved 1.0.0 edition using [CITATION.cff](CITATION.cff) and the [publication record](publication.json): Daniel Ari Friedman, *States Change: Blakean Federalism and composition without capture*, version 1.0.0, 2026, DOI [10.5281/zenodo.23900617](https://doi.org/10.5281/zenodo.23900617). The citation metadata also records the exact software and source identity; the DOI does not imply peer review or a peer-reviewed venue.
+
+## License
+
+Public GitHub and Zenodo distribution of the 1.0.0 edition is author-authorized under [LICENSE](LICENSE) and [LICENSE-PAPER.md](LICENSE-PAPER.md). The authored research remains proprietary (`LicenseRef-Proprietary` in [pyproject.toml](pyproject.toml)); public access does not grant a general reuse license. Upstream Blake software retains its MIT license, and third-party texts, editions, images and fonts retain their own terms. The source-only verification profile is described in [docs/verification.md](docs/verification.md).
