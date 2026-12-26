@@ -59,6 +59,13 @@ def test_manuscript_without_domain_labels_runs_no_domain_producer(source_stage):
     assert not (stage / "review-comparison").exists()
 
 
+REQUIRES_LOCAL_DATA = pytest.mark.skipif(
+    not (ROOT / "local_data").is_dir(),
+    reason="requires the private local_data corpus absent from the public source checkout",
+)
+
+
+@REQUIRES_LOCAL_DATA
 def test_current_source_contract_and_existing_quotation_selection_remain_valid():
     # Given the integrated article, when validated, native references and old quotations still bind.
     article = (ROOT / "docs/manuscript/states-change.md").read_text()
@@ -78,6 +85,7 @@ def test_current_source_contract_and_existing_quotation_selection_remain_valid()
     assert assets
 
 
+@REQUIRES_LOCAL_DATA
 def test_primary_rereading_records_retain_actual_source_hashes():
     # Given the new selected-reading record, when checked, every locally retained source binds.
     record = json.loads(
