@@ -173,3 +173,27 @@ native attempts remain attached to their own producers. The
 do not replace the [1.0.0 native/output qualification](../../research/review-candidate-1.0.0.json).
 
 See [maintenance and custody](../maintenance.md) for branch/worktree retention.
+
+## Repository-standard manuscript sections and offline rendering
+
+The docxology public-repository standard requires `docs/manuscript/config.yaml` to list ordered, placeholder-free sections and `scripts/render_manuscript.py` to validate and render them offline. The canonical article source [states-change.md](states-change.md) and [preamble.md](preamble.md) retain template placeholders (`{{SOURCE_UNITS}}`, figure-caption tokens, and preamble switches) that are resolved only by the pinned native rendering pipeline with authorized retained inputs. Those token-driven sources remain intact and unchanged.
+
+To satisfy the standard honestly, `config.yaml` lists six placeholder-free repository-standard sections:
+
+- [00_abstract.md](00_abstract.md)
+- [01_introduction.md](01_introduction.md)
+- [02_methods.md](02_methods.md)
+- [03_results.md](03_results.md)
+- [04_discussion.md](04_discussion.md)
+- [99_references.md](99_references.md)
+
+These sections summarize the paper and repository from tracked facts and render deterministically to Markdown/HTML under `output/manuscript/` with a SHA-256 manifest. They are equivalent standard-compliant documentation, not a replacement for the token-driven article, the public 1.0.0 PDF, or the reader build from the public deposit documented above. The other manuscript companions ([notation.md](notation.md), [references-and-rights.md](references-and-rights.md), [institutional-review-insertion.md](institutional-review-insertion.md), and [institutional-review-supplement.md](institutional-review-supplement.md)) remain unlisted for the same reason: they accompany the native article and editorial studies rather than the offline standard render.
+
+Commands (PyYAML must be importable; in a checkout use `uv run --locked --no-sync --with pyyaml python scripts/...` or a Python environment with PyYAML):
+
+```bash
+python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+python scripts/render_manuscript.py --root . --check
+```
+
+Figure assets are staged from the checksum-bound deposit or native production inputs; [figures/README.md](figures/README.md) records that location.

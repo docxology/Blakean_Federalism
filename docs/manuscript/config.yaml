@@ -36,6 +36,14 @@
     "doi": "10.5281/zenodo.23900617",
     "doi_status": "published"
   },
+  "files": [
+    "00_abstract.md",
+    "01_introduction.md",
+    "02_methods.md",
+    "03_results.md",
+    "04_discussion.md",
+    "99_references.md"
+  ],
   "render": {
     "formats": {
       "pdf": true,

@@ -26,7 +26,7 @@ jobs:
       - name: Install PDF rasterizer
         run: |
           sudo apt-get update
-          sudo apt-get install -y poppler-utils
+          sudo apt-get install -y poppler-utils pandoc
       - name: Install environment
         run: uv sync --locked --no-editable --extra manuscript
       - name: Lint
@@ -39,3 +39,8 @@ jobs:
         # The full offline suite runs in CI; only tests that require the private
         # local_data corpus self-skip when it is absent from the public checkout.
         run: uv run --locked --no-sync pytest -c pyproject.toml tests -q
+      - name: Check versioning and manuscript
+        run: |
+          uv run --no-project --with pyyaml python scripts/check_versioning.py
+          uv run --no-project --with pyyaml python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+          uv run --no-project --with pyyaml python scripts/render_manuscript.py --root . --check
