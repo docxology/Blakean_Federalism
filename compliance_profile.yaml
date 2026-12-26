@@ -1,0 +1,77 @@
+# Compliance profile for docxology public repositories.
+# Read by scripts/check_compliance.py; keep in sync with docs/repository-standard.md.
+standard: docxology-public-repository-standard
+standard_version: "0.1.0"
+inherits: docxology/template
+
+required_files:
+  - README.md
+  - LICENSE
+  - CITATION.cff
+  - CHANGELOG.md
+  - AGENTS.md
+  - CONTRIBUTING.md
+  - pyproject.toml
+  - docs/README.md
+  - docs/documentation-index.md
+  - docs/repository-standard.md
+  - docs/verification.md
+  - docs/manuscript/README.md
+  - docs/manuscript/config.yaml
+  - docs/manuscript/references.bib
+  - docs/api/README.md
+
+required_directories:
+  - docs
+  - docs/manuscript
+  - docs/api
+  - docs/guides
+  - tests
+  - .github/workflows
+
+recommended_files:
+  - codemeta.json
+  - compliance_profile.yaml
+  - run.sh
+  - docs/releases/v1.0.0.md
+
+tests:
+  minimum_test_files: 1
+  command: "pytest"
+
+manuscript:
+  root: docs/manuscript
+  config: docs/manuscript/config.yaml
+  bibliography: docs/manuscript/references.bib
+  render_manifest: output/manuscript/render_manifest.json
+  notes: >-
+    The token-driven article (states-change.md, preamble.md) is resolved only by the pinned
+    native production pipeline with authorized retained inputs. config.yaml files lists six
+    placeholder-free repository-standard sections that summarize the paper and repository from
+    tracked facts for offline rendering; they are equivalent documentation, not a replacement
+    for the token-driven article or the published 1.0.0 PDF.
+
+versioning:
+  scheme: semver-or-calver
+  sources:
+    - pyproject.toml
+    - CITATION.cff
+    - CHANGELOG.md
+    - src/blakean_federalism/__init__.py
+  notes: >-
+    Version 1.0.0 matches the author-approved public edition and DOI 10.5281/zenodo.23900617.
+    CITATION.cff declares license: LicenseRef-Proprietary because authored research rights are
+    reserved while distribution of the 1.0.0 edition is author-authorized; upstream Blake is MIT.
+
+api_docs:
+  directory: docs/api
+  generated_index: docs/api/index.md
+  mode: hand-maintained module and CLI index
+  command: "python scripts/check_versioning.py"
+
+severity_levels:
+  - critical
+  - major
+  - medium
+  - minor
+  - ambitious

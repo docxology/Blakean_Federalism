@@ -11,6 +11,15 @@ retains its original scope. [Current maintenance](maintenance.md) and the
 [new documentation bindings](../research/documentation-maintenance-20261103.json)
 identify this later closure without rewriting the old record.
 
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete map of documentation pages and guides.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard this repository follows.
+- [Verification](verification.md) — exact local and CI verification commands and what they prove.
+- [Getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), and [versioning and releases](guides/versioning-and-releases.md) — task-oriented guides.
+- [API index](api/index.md) and [API interfaces](api/README.md) — module, CLI, and Python interface reference.
+- [Release notes v1.0.0](releases/v1.0.0.md) — release and standard-adoption record.
+
 ## Operating and research guides
 
 | Document | Use |
