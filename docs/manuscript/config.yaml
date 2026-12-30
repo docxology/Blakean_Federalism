@@ -2,8 +2,8 @@
   "paper": {
     "title": "States Change",
     "subtitle": "Blakean Federalism and composition without capture",
-    "date": "2 November 2026",
-    "version": "1.0.0",
+    "date": "30 December 2026",
+    "version": "2026.12.30",
     "description": "Source-bound working paper on poetic states, temporal nations, and accountable authority.",
     "cover": {
       "image": "../figures/abstract-1.png",
@@ -29,12 +29,13 @@
     "front_matter_figure_height_fraction": 0.82
   },
   "publication": {
-    "release_status": "public 1.0.0 author-approved working paper",
+    "release_status": "unreleased",
+    "last_published_version": "1.0.0",
+    "intended_version": "2026.12.30",
     "repository_url": "https://github.com/docxology/Blakean_Federalism",
     "repository_label": "Public research repository",
     "year": "2026",
-    "doi": "10.5281/zenodo.23900617",
-    "doi_status": "published"
+    "doi_status": "unassigned"
   },
   "files": [
     "00_abstract.md",
@@ -52,5 +53,6 @@
       "docx": false,
       "epub": false
     }
-  }
+  },
+  "manuscript_dir": "docs/manuscript"
 }

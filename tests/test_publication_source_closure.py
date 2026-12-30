@@ -50,6 +50,9 @@ def test_new_required_pin_cannot_be_silently_omitted(tmp_path):
 def test_current_producer_requires_exact_actual_sdk_and_archival_absence_is_retained():
     producers = shared_source_hashes()
     verify_delegated_producers(__version__, producers)
+    verify_delegated_producers("1.0.0", producers)
+    with pytest.raises(ResearchError, match="publication_producer_changed"):
+        verify_delegated_producers("1.0.0", {})
     verify_delegated_producers("0.18.0", {})
     with pytest.raises(ResearchError, match="publication_producer_changed"):
         verify_delegated_producers(__version__, {})

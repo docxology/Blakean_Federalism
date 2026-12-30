@@ -20,10 +20,49 @@ rather than maps silently regenerated after every README commit. The release
 tag, deposited source map and rendering-input archive identify the original
 published producer. Current `main` may contain later maintenance.
 
-The authored article/configuration retains its original native metadata.
+## Edition records
+
+The development version uses `YYYY.M.D` for the software and six-section
+repository summary. A new version carries no release date or DOI. The paper's
+preferred citation remains unchanged. For the 1.0.0 metadata as it stood
+before this migration, see [CITATION.cff](releases/v1.0.0/CITATION.cff),
+[CodeMeta](releases/v1.0.0/codemeta.json), [Zenodo](releases/v1.0.0/.zenodo.json)
+and the [previous manuscript configuration](releases/v1.0.0/config.yaml).
+These copies document the migration. The public deposit still supplies the
+original native inputs and edition metadata for the full reader.
 Then-private or unpublished labels in a frozen input describe that production
 epoch; public visibility and publication are established by the release receipt.
 A documentation correction does not rerender or republish the paper.
+
+## Preview retained links
+
+A clean checkout keeps each historical excerpt exactly as recorded. Its relative
+links describe the original repository tree. To read the missing destinations
+locally, use a full Git clone, Python 3.11 or newer with PyYAML, `rsvg-convert` and
+the [published rendering archive](manuscript/README.md#reader-build-from-the-public-deposit).
+Choose a new directory outside your checkout.
+
+```bash
+python scripts/stage_link_preview.py --archive "$ZIP" --preview ../Federalism-preview
+```
+
+Open `README.md` in the preview. The script copies tracked files and
+materializes only the exact destinations listed under `links.generated_prefixes`
+in [the compliance profile](../compliance_profile.yaml). It retrieves 230 files
+from eight original local Git trees, verifies the public archive before reading
+30 figures, and renders the example diagram from the tracked SVG. A clean clone
+still reports a generated-link warning until those files are staged.
+
+Two archived guides in `main-alignment-20261029` used repository paths relative
+to the guide directory. The preview supplies the original
+[manuscript guide](https://github.com/docxology/Blakean_Federalism/blob/c64f6c9f3108625b8b65b62d7220be7cbcf7d62f/docs/manuscript/README.md)
+and [expansion record](https://github.com/docxology/Blakean_Federalism/blob/c64f6c9f3108625b8b65b62d7220be7cbcf7d62f/research/expansion-installed-20261028.json)
+at both requested locations. The archive text stays untouched. Those targets
+serve the tracked excerpts only. Use a full checkout at the corresponding
+commit for deeper historical navigation.
+
+Keep this local preview private and outside the source tree. Third-party
+terms still apply. Use the published reader workflow for the full paper.
 
 ## Core methods and application policy
 

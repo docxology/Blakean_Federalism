@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "blakean-federalism"
-version = "1.0.0"
+version = "2026.12.30"
 readme = "README.md"
 license = "LicenseRef-Proprietary"
 license-files = ["LICENSE", "LICENSE-PAPER.md"]

@@ -47,7 +47,9 @@ separate from the fixed-duty order on the original fourteen procedures.
 - Run the environment and verification commands in the [operating guide](docs/operating-guide.md).
   Use real files and real CLI/refusal controls. Read separate application and
   tool coverage totals; a combined headline does not establish both floors.
-- Current 1.0.0 software selects Blake 0.7.0 at Git
+- Keep secrets out of commits and generated outputs. Never force-push or
+  replace a published tag. Keep the approved 1.0.0 edition intact.
+- Current development software selects Blake 0.7.0 at Git
   `263d7c83abe6f1309a64af3285a683c1b7672269`. Qualify the actual
   installed package and new native output independently of retained epochs.
 - Keep the original fifteen safeguards separate from the person-specific review
