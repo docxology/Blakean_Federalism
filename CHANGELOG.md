@@ -28,6 +28,15 @@ lock updates only pypdf to 6.21.4. Qualification is recorded separately in the
 [maintenance receipt](research/methods-retirement-20261103.json).
 
 
+## [2026.12.30] (planned)
+
+- Use calendar versions for new software and the repository summary.
+- Retain the working paper's citation, publication receipts and 1.0.0 edition
+  metadata. Keep the exact SDK binding and graphical producer profile for
+  both 1.0.0 and this development version.
+- Add a local link preview for immutable historical sources, verified
+  deposit figures and the example diagram.
+
 ## [1.0.0] - 2026-11-03 — public release
 
 Author-approved 1.0.0 GitHub/Zenodo distribution of the unchanged reviewed PDF.

@@ -7,6 +7,13 @@ Daniel Ari Friedman’s *States Change* studies composition without capture thro
 - [Published working-paper PDF](Blakean_Federalism.pdf) and [publication record](publication.json) identify the approved 1.0.0 edition. [Zenodo](https://doi.org/10.5281/zenodo.23900617) · [Build the full reader edition](docs/manuscript/README.md#reader-build-from-the-public-deposit)
 - [Public reproduction](docs/public-reproduction.md) explains the source-only profile and the qualified inputs for native production.
 
+Development builds use calendar versions (currently `2026.12.30`).
+The paper remains at **1.0.0**. See the [edition records](docs/maintenance.md#edition-records)
+for its original metadata and the boundary between a new build and publication.
+
+[Preview archived links and staged figures](docs/maintenance.md#preview-retained-links)
+from local Git history and the verified public rendering archive.
+
 ## Usage
 
 Requires Python 3.11 or later and [uv](https://docs.astral.sh/uv/).

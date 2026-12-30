@@ -15,6 +15,7 @@ ILLUMINATED_EDITIONS: Final = frozenset(
         "0.18.0",
         "0.19.0",
         "1.0.0",
+        "2026.12.30",
     }
 )
 AUTHORITY_PRODUCERS: Final = ILLUMINATED_EDITIONS - {"0.11.0"}

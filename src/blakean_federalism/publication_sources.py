@@ -67,5 +67,6 @@ def publication_source_names(root: Path, article: str) -> tuple[str, ...]:
 
 def verify_delegated_producers(version: str, producers: Mapping[str, str]) -> None:
     """Retain old absent bindings; current production must bind the actual shared SDK."""
-    if (producers or version == __version__) and dict(producers) != shared_source_hashes():
+    requires_pin = version in {"1.0.0", __version__}
+    if (producers or requires_pin) and dict(producers) != shared_source_hashes():
         raise ResearchError("publication_producer_changed", "Delegated SDK sources differ")

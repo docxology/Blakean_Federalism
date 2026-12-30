@@ -4,6 +4,13 @@ Status date: 3 November 2026. **Public 1.0.0 working-paper edition**.
 Daniel approved the exact reviewed edition for public distribution.
 [Publication plan](publication-plan.md).
 
+## Development follow-up
+
+The planned software version `2026.12.30` keeps the public paper at 1.0.0.
+Before any new release, the maintainer must qualify the installed build
+and a fresh native run with authorized inputs, then seek separate author
+approval. See [edition records](maintenance.md#edition-records).
+
 ## Published edition and distinct evidence
 
 Federalism owns its domain vocabulary, policies, judgments, source selections,

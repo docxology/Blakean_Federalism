@@ -52,6 +52,8 @@ def test_current_producer_keeps_federated_authority_figure(illuminated, tmp_path
         ("0.17.0", True, True),
         ("0.18.0", True, True),
         ("0.19.0", True, True),
+        ("1.0.0", True, True),
+        ("2026.12.30", True, True),
         ("0.20.0", False, False),
     ],
 )

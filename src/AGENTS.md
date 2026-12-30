@@ -27,7 +27,7 @@ The reader's view is [README.md](../README.md). The repository contract is
   epoch to its pinned inputs, publish exclusively, and write the completion receipt last.
   Re-running is a new epoch, never an overwrite — [maintenance](../docs/maintenance.md) owns
   custody.
-- **Historical producers stay attached to their bytes.** The current 1.0.0 software selects a
+- **Historical producers stay attached to their bytes.** The development version selects a
   specific Blake pin and the retired statistics re-export is gone, while the published
   qualification remains attached to its original source
   (`research/methods-retirement-20261103.json`). Do not reconcile the two by editing a record.

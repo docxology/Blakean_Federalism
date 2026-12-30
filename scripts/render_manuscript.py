@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, hashlib, html, json, os, re, shutil, subprocess, sys
 from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit
 import yaml
 
 MANUSCRIPT_DIR = Path("docs/manuscript")
@@ -102,6 +103,45 @@ def _fallback_html(md: str, title: str) -> str:
             "<style>body{max-width:52rem;margin:2rem auto;padding:0 1.25rem;font:16px/1.55 system-ui,sans-serif;}"
             "code,pre{font-family:ui-monospace,monospace;}</style>\n</head>\n<body>\n" + "\n".join(body) + "\n</body>\n</html>\n")
 
+# The summary uses inline Markdown links. Leave inline and fenced code literal.
+_INLINE = re.compile(r"`[^`\n]*`|\]\((?P<url>[^\s()<>]+)(?=[\s)])")
+_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+
+
+def _summary_section(root: Path, source: Path, out: Path) -> str:
+    """Rebase local destinations from a source section to the combined reader."""
+    def rebase(match: re.Match[str]) -> str:
+        url = match["url"]
+        if not url:
+            return match[0]
+        parts = urlsplit(url)
+        if parts.scheme or parts.netloc or not parts.path:
+            return match[0]
+        target = (source.parent / unquote(parts.path)).resolve()
+        if not target.is_relative_to(root) or not target.exists():
+            raise ValueError(f"Missing or out-of-tree link in {source.name}: {url}")
+        relative = Path(os.path.relpath(target, out)).as_posix()
+        return "](" + parts._replace(path=quote(relative)).geturl()
+
+    lines = []
+    fence = ""
+    for line in source.read_text(encoding="utf-8").splitlines():
+        marker = _FENCE.match(line)
+        if marker and not fence:
+            fence = marker[1]
+        elif fence and line.strip().startswith(fence) and not line.strip().strip(fence[0]):
+            fence = ""
+        elif not fence and not line.startswith(("    ", "\t")):
+            line = _INLINE.sub(rebase, line)
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def _combined(root: Path, names: list[str], out: Path) -> str:
+    sections = (_summary_section(root, root / MANUSCRIPT_DIR / name, out) for name in names)
+    return "\n\n".join(sections) + "\n"
+
+
 def render_manuscript(root: Path, output_dir=None, formats=("md", "html", "pdf")):
     root = Path(root).resolve(); checks = validate_manuscript(root)
     failures = [c for c in checks if c["status"] == "fail"]
@@ -110,7 +150,7 @@ def render_manuscript(root: Path, output_dir=None, formats=("md", "html", "pdf")
     config = _load_config(root); base = root / MANUSCRIPT_DIR; names, _ = _listed(root, config)
     paper = config["paper"]; title = str(paper["title"]); version = str(paper["version"])
     out = (Path(output_dir) if output_dir else root / DEFAULT_OUTPUT_DIR).resolve(); out.mkdir(parents=True, exist_ok=True)
-    combined = "\n\n".join((base / n).read_text(encoding="utf-8").strip() for n in names) + "\n"
+    combined = _combined(root, names, out)
     combined_path = out / "_combined_manuscript.md"; combined_path.write_text(combined, encoding="utf-8")
     env = dict(os.environ); env["SOURCE_DATE_EPOCH"] = SOURCE_DATE_EPOCH
     renderers = {"md": "builtin-concat"}; outputs = {"_combined_manuscript.md": _sha256(combined_path)}; skipped = []
@@ -153,6 +193,16 @@ def check_manuscript(root: Path, output_dir=None):
     except json.JSONDecodeError as e:
         checks.append(_check("manuscript.render.manifest", "required", False, f"invalid manifest: {e}")); return checks
     base = root / MANUSCRIPT_DIR
+    if not any(check["status"] == "fail" for check in checks):
+        names, _ = _listed(root, _load_config(root))
+        try:
+            expected = _combined(root, names, out)
+            actual = (out / "_combined_manuscript.md").read_text(encoding="utf-8")
+        except (OSError, ValueError) as exc:
+            checks.append(_check("manuscript.render.links", "required", False, str(exc)))
+        else:
+            detail = "summary links resolve" if actual == expected else "stale combined Markdown"
+            checks.append(_check("manuscript.render.links", "required", actual == expected, detail))
     stale = [n for n, d in (manifest.get("sources") or {}).items() if not (base / n).is_file() or _sha256(base / n) != d]
     checks.append(_check("manuscript.render.sources", "required", not stale, ", ".join(stale) or "sources match manifest"))
     bad = [n for n, d in (manifest.get("outputs") or {}).items() if not (out / n).is_file() or _sha256(out / n) != d]
