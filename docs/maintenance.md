@@ -118,11 +118,16 @@ pypdf matches the maintained lock, and the
 [dependency qualification](../research/dependency-maintenance-20261224.json)
 records the full installed suite and quality gates for that selection.
 
-The three older `research/history/*/uv.lock` files preserve historical
-producers. Hosted Dependabot findings for those files remain visible; they are
-not current environment qualifications. The history-only update PR was closed
-without merging or rewriting its old lock. Use the maintained root lock for
-current work; reproducing a historical runtime is a separately scoped task.
+The three older `research/history/*/uv.lock` files are no longer tracked in
+Git. Their historical producer bytes remain identified by exact SHA-256, byte
+length and prior Git blob id in the
+[snapshot lockfile provenance](../research/snapshot-lockfile-retirement-20270101.json)
+and existing dated source maps. Retiring those embedded lockfiles removes their
+historical Dependabot alert paths without dismissing findings or changing the
+maintained root lock. The archived `pyproject.toml` manifests remain frozen under
+the Dependabot ignore rules; reproducing a historical runtime is a separately
+scoped task that can restore a lock from the recorded digest. Use the maintained
+root lock for current work.
 
 ## Installed-source and coverage checks
 
